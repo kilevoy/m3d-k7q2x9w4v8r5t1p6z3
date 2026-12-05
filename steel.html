@@ -117,7 +117,7 @@ buildBase('steel');setBase('none');
 document.querySelectorAll('input[name=bs]').forEach(r=>r.onchange=()=>setBase(r.value));
 window.__bs=setBase;
 // камера
-const T=new THREE.Vector3(3.029,1.219,1.25);let az=-0.75,el=0.42,dist=11;
+const T=new THREE.Vector3(3.029,1.219,1.25);let az=-0.75,el=0.42,dist=(window.innerWidth<760?23:11);
 const VIEWS={iso:[-0.75,0.42,11],front:[-Math.PI/2,0.02,11],side:[0,0.02,9],top:[-Math.PI/2,1.5,11],under:[-0.75,-1.2,11]};
 function upd(){const ce=Math.cos(el);cam.position.set(T.x+dist*ce*Math.cos(az),T.y+dist*ce*Math.sin(az),T.z+dist*Math.sin(el));cam.lookAt(T);}
 function size(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
@@ -177,5 +177,19 @@ document.getElementById('arminfo').innerHTML='<div style="margin-top:6px"><b>Л�
 #spec .n{margin-top:6px;font-size:11.5px;color:#56636f}
 #spec.c .b{display:none}
 #spec.c .h{margin-bottom:0}
-@media(max-width:760px){#sitenav{left:12px;right:12px}#sitenav a{flex:1;text-align:center}}
-</style><div id="spec"><div class="h" onclick="document.getElementById('spec').classList.toggle('c')"><b>Технические характеристики</b><i>–</i></div><div class="b"><h3>Вариант 1 — стальной каркас</h3><dl><div class="r"><dt>Габариты</dt><dd>6058 × 2438 × 2591 мм</dd></div><div class="r"><dt>Каркас</dt><dd>трубы 160×160×6, ригель 160×160×8</dd></div><div class="r"><dt>Диагонали</dt><dd>80×80×4 в простенках длинных стен</dd></div><div class="r"><dt>Броня</dt><dd>стены 4 мм, кровля 8 мм (допущение)</dd></div><div class="r"><dt>Масса</dt><dd>каркас ≈ 2,63 т, броня ≈ 1,41 т, всего ≈ 4,2 т</dd></div><div class="r"><dt>Основание</dt><dd>ленты, шпалы или плита; давление ≈ 65–124 кПа</dd></div></dl><div class="n">Эскизная стадия. Значения расчётные, не окончательные.</div></div></div><div id="sitenav"><a href="index.html">← Главная</a><a class="p" href="concrete.html">Вариант 2: бетон →</a></div><script>(function(){var s=document.getElementById("spec"),c=document.getElementById("ctl");function pos(){if(!c)return;var r=c.getBoundingClientRect();s.style.top=(r.bottom+10)+"px";s.style.width=r.width+"px";s.style.maxHeight=(window.innerHeight-r.bottom-80)+"px"}pos();window.addEventListener("resize",pos);if(window.ResizeObserver&&c)new ResizeObserver(pos).observe(c);if(window.innerWidth<760)s.classList.add("c");setTimeout(pos,300)})();</script></body></html>
+@media(max-width:760px){
+#sitenav{left:10px;right:10px;bottom:10px}#sitenav a{flex:1;text-align:center;padding:12px 8px;font-size:14px}
+#ctl{left:10px;top:10px;max-width:none;width:calc(100vw - 20px);box-sizing:border-box;max-height:calc(100vh - 90px);overflow:auto}
+#ctl h1{margin:0;font-size:14px;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+#ctl h1:after{content:"Настройки ▾";font-size:12px;font-weight:500;color:#2f5f8f;margin-left:8px;white-space:nowrap}
+#ctl.m>*:not(h1){display:none!important}
+#ctl.m h1:after{content:"Настройки ▸"}
+#ctl button{padding:9px 12px;font-size:13px}
+#ctl label{padding:3px 0}
+#ctl input[type=checkbox],#ctl input[type=radio]{width:18px;height:18px;vertical-align:middle}
+#spec{left:10px;width:calc(100vw - 20px)!important;max-height:45vh!important}
+#spec .h{padding:2px 0}
+#leg{top:auto!important;right:10px!important;bottom:122px;font-size:11px;padding:6px 8px;max-width:60vw}
+#info{left:10px;bottom:64px;max-width:calc(100vw - 20px);font-size:12px}
+}
+</style><div id="spec"><div class="h" onclick="document.getElementById('spec').classList.toggle('c')"><b>Технические характеристики</b><i>–</i></div><div class="b"><h3>Вариант 1 — стальной каркас</h3><dl><div class="r"><dt>Габариты</dt><dd>6058 × 2438 × 2591 мм</dd></div><div class="r"><dt>Каркас</dt><dd>трубы 160×160×6, ригель 160×160×8</dd></div><div class="r"><dt>Диагонали</dt><dd>80×80×4 в простенках длинных стен</dd></div><div class="r"><dt>Броня</dt><dd>стены 4 мм, кровля 8 мм (допущение)</dd></div><div class="r"><dt>Масса</dt><dd>каркас ≈ 2,63 т, броня ≈ 1,41 т, всего ≈ 4,2 т</dd></div><div class="r"><dt>Основание</dt><dd>ленты, шпалы или плита; давление ≈ 65–124 кПа</dd></div></dl><div class="n">Эскизная стадия. Значения расчётные, не окончательные.</div></div></div><div id="sitenav"><a href="index.html">← Главная</a><a class="p" href="concrete.html">Вариант 2: бетон →</a></div><script>(function(){var s=document.getElementById("spec"),c=document.getElementById("ctl");function pos(){if(!c)return;var r=c.getBoundingClientRect();s.style.top=(r.bottom+10)+"px";s.style.width=r.width+"px";s.style.maxHeight=(window.innerHeight-r.bottom-80)+"px"}pos();window.addEventListener("resize",pos);if(window.ResizeObserver&&c)new ResizeObserver(pos).observe(c);setTimeout(pos,300)})();</script><script>(function(){if(window.innerWidth>=760)return;var c=document.getElementById("ctl"),h=c.querySelector("h1"),s=document.getElementById("spec");c.classList.add("m");s.classList.add("c");h.addEventListener("click",function(){c.classList.toggle("m");if(!c.classList.contains("m"))s.classList.add("c");setTimeout(function(){window.dispatchEvent(new Event("resize"))},50)})})();</script></body></html>
