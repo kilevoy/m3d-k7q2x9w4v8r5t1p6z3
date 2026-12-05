@@ -179,4 +179,4 @@ function click(e){mp.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);
 const leg=[['#c8433a','простенки длинных стен'],['#2e9a62','перемычки над проёмами'],['#3c6ea5','торцевые стены'],['#e39b22','плита перекрытия'],['#6f8fb3','полоса пола 600 мм'],['#9a7bb5','рёбра пола 300 мм']];
 document.getElementById('leg').innerHTML=leg.map(a=>'<div><span class="sw" style="background:'+a[0]+'"></span> '+a[1]+'</div>').join('');
 (function loop(){R.render(S,cam);requestAnimationFrame(loop);})();
-</script></body></html>
+</script><style>#sitenav{position:fixed;right:12px;bottom:12px;z-index:50;display:flex;gap:8px;font:600 14px system-ui,-apple-system,Segoe UI,Arial,sans-serif}#sitenav a{display:block;padding:10px 14px;border-radius:10px;background:rgba(255,255,255,.95);border:1px solid #9aa7b2;color:#1b2d44;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.18)}#sitenav a.p{background:#2f5d8a;color:#fff;border-color:#2f5d8a}</style><div id="sitenav"><a href="index.html">← Главная</a><a class="p" href="steel.html">Вариант 1: сталь →</a></div></body></html>
